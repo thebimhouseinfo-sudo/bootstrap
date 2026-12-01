@@ -669,5 +669,7 @@ class InstallTests(unittest.TestCase):
             json.loads((SOURCE / "harness/specs/TIER_MANIFEST.json").read_text(encoding="utf-8"))["schema_version"], 1
         )
 
+from test_token_efficiency import TokenEfficiencyTests
+
 if __name__ == "__main__":
     unittest.main(verbosity=2)

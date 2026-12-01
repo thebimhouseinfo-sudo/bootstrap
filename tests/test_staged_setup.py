@@ -343,7 +343,7 @@ class StagedSetupTests(unittest.TestCase):
     def test_user_guides_target_coding_agents_not_web_reviewers(self):
         vi = (REPO / "README.md").read_text(encoding="utf-8")
         en = (REPO / "docs/user-guide.en.md").read_text(encoding="utf-8")
-        ai = (REPO / "docs/FOR_AI.md").read_text(encoding="utf-8")
+        ai = (REPO / "docs/SETUP_REFERENCE.md").read_text(encoding="utf-8")
         for guide in (vi, en):
             self.assertNotIn("git clone --depth", guide)
             self.assertNotIn("python install.py --target", guide)
@@ -419,7 +419,7 @@ class StagedSetupTests(unittest.TestCase):
     def test_permission_notice_and_ide_cli_documentation(self):
         vi = (REPO / "README.md").read_text(encoding="utf-8")
         en = (REPO / "docs/user-guide.en.md").read_text(encoding="utf-8")
-        ai = (REPO / "docs/FOR_AI.md").read_text(encoding="utf-8")
+        ai = (REPO / "docs/SETUP_REFERENCE.md").read_text(encoding="utf-8")
         spec = (REPO / "project-template/harness/specs/SETUP_INTAKE.md").read_text(encoding="utf-8")
         for guide in (vi, en):
             self.assertIn("dialog", guide.lower())
