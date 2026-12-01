@@ -240,11 +240,7 @@ def stop_hook(payload):
 def session_start(payload):
     """Handle UserPromptSubmit (used as session/context injection)."""
     print(
-        "Bootstrap Claude-adapter: follow approved CRITERIA only; "
-        "Advisor at decision gates. "
-        "Branch authority: run harness/common/branch_authority.py status before edits. "
-        "Hook adapter installed; human-only approvals/gate signatures remain NOT_CONFIGURED. "
-        "Check harness/common/status.py for tested capability state."
+        "Bootstrap: follow AGENTS.md; read active scope only. Human approval/signatures NOT_CONFIGURED."
     )
     return 0
 

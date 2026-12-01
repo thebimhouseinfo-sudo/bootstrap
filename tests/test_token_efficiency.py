@@ -31,7 +31,9 @@ class TokenEfficiencyTests(unittest.TestCase):
 
     def test_scoped_reviewed_work_and_prompt_budgets(self):
         self.assertLess((SOURCE / "AGENTS.md").stat().st_size, 6500)
-        self.assertLess((REPO / "docs/QUICKSTART_AI.md").stat().st_size, 6500)
+        self.assertLess((SOURCE / ".agents/roles/planner.md").stat().st_size, 8000)
+        self.assertLess((SOURCE / ".agents/roles/coder.md").stat().st_size, 5500)
+        self.assertLess((REPO / "docs/FOR_AI.md").stat().st_size, 6500)
         skill = (SOURCE / ".agents/skills/implement-task/SKILL.md").read_text(encoding="utf-8")
         self.assertIn("Ordinary project Coder/Lead also goes directly to Stage B", skill)
         self.assertIn("materially changed design", skill)
