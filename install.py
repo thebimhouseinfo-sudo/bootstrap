@@ -595,6 +595,7 @@ def main():
     ap.add_argument("--runtime", choices=RUNTIMES, action="append", help="Coding client; repeat to install several native harnesses")
     ap.add_argument("--target-app", help="With --runtime generic: actual target host name, e.g. cline/qwen-code/deepseek/other")
     ap.add_argument("--ask-first", action="store_true", help="Print developer-only setup question reference; NOT a native dialog")
+    ap.add_argument("--compact", action="store_true", help="Summarize ordinary file operations; always list conflicts and upgrades")
     ap.add_argument("--apply", action="store_true", help="Apply scoped file installation after Human approval")
     ap.add_argument("--staged", action="store_true", help="First-time safe setup, defer blocking hooks until actual verification")
     ap.add_argument("--upgrade", action="store_true", help="Explicitly update only previously manifest-owned, unmodified files")
@@ -706,7 +707,10 @@ def main():
     if intake_source is not None:
         print("PREINSTALL_INTAKE: VALIDATED (IDE/CLI answer selection, not human authentication)")
     for state, source, target in ops:
-        print(state, target.relative_to(dest).as_posix())
+        if not args.compact or state in ("CONFLICT", "UPGRADE", "UPDATE") or target.name == ".gitignore":
+            print(state, target.relative_to(dest).as_posix())
+    if args.compact:
+        print("COMPACT: ordinary ADD/SAME paths omitted; rerun preview without --compact for full list")
     conflicts = [target for state, _, target in ops if state == "CONFLICT"]
     merge = (dest / "AGENTS.md") in conflicts and (dest / "AGENTS.md").is_file()
     summary = {k: sum(x[0] == k for x in ops) for k in ("ADD", "SAME", "UPDATE", "UPGRADE", "CONFLICT")}

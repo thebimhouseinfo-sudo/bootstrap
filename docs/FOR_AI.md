@@ -1,5 +1,7 @@
 # Bootstrap — instructions for AI setup agents
 
+**Reference only for new setup:** start with [QUICKSTART_AI.md](QUICKSTART_AI.md). Read only the relevant section below for exceptions or blockers; do not preload the entire reference for ordinary installation.
+
 [Vietnamese](../README.md) | [English](user-guide.en.md) | [**For AI**](FOR_AI.md)
 
 **Source of truth:** `../project-template/` is the distributable canonical template. This guide instructs the **Environment Architect** during bootstrap; the installed `AGENTS.md` controls normal product work. Follow the staged workflow below. The installer does not automatically research product requirements, approve theory, or guarantee native hook activation.
